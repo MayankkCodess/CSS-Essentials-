@@ -1,0 +1,1031 @@
+/* 
+/* 
+/* 1st CONCEPT HERE :- Flexbox: Main Axis vs Cross Axis (Super Easy Explanation)
+✅ 1. Main Axis
+
+The main axis is the direction in which flex items are placed.
+
+It depends on flex-direction.
+
+✔ If flex-direction: row (default)
+
+Main axis = horizontal (left → right)
+
+Items move side by side.
+
+✔ If flex-direction: column
+
+Main axis = vertical (top → bottom)
+
+Items move one below another.
+
+🔁 2. Cross Axis
+
+The cross axis is always perpendicular to the main axis.
+
+You never set it directly — it changes automatically.
+
+✔ If main axis = horizontal
+
+Cross axis = vertical
+
+✔ If main axis = vertical
+
+Cross axis = horizontal */
+
+
+
+
+
+
+
+
+/*2nd CONCEPT HERE:-  Flex Container vs Flex Item (Very Easy Explanation)
+✅ 1. Flex Container
+
+This is the parent element on which you apply:
+
+display: flex;
+
+
+As soon as you write display: flex, that parent becomes a Flex Container.
+
+What does a flex container do?
+
+Controls layout direction (row or column)
+
+Controls spacing (justify-content)
+
+Controls alignment (align-items)
+
+Controls wrapping (flex-wrap)
+
+Controls main axis & cross axis
+
+Think of it as the box that manages how children will behave.
+
+✅ 2. Flex Item
+
+All direct children of the flex container automatically become Flex Items.
+
+Example:
+
+<div class="parent">
+  <div class="child1"></div>
+  <div class="child2"></div>
+  <div class="child3"></div>
+</div>
+
+
+If we add:
+
+.parent {
+  display: flex;
+}
+
+
+Then:
+
+.parent → Flex Container
+
+.child1, .child2, .child3 → Flex Items
+
+What can flex items do?
+
+Grow (flex-grow)
+
+Shrink (flex-shrink)
+
+Have flexible width (flex-basis)
+
+Align individually (align-self)
+
+Change order (order)
+
+Flex items are the elements that follow the rules set by the container.
+
+🎯 One-Line Summary
+
+Flex Container = the parent element with display: flex.
+
+Flex Items = the children inside that container that get arranged using Flexbox rules. */
+
+
+
+
+
+
+
+
+
+
+/* 3RD CONCEPT HERE :- 1. What flex-direction really controls
+
+flex-direction tells Flexbox which side is the main axis.
+
+✔ flex-direction: row (default)
+
+Main axis = horizontal (left → right)
+Cross axis = vertical (top → bottom)
+
+✔ flex-direction: column
+
+Main axis = vertical (top → bottom)
+Cross axis = horizontal (left → right)
+
+🌟 2. Does Flexbox “neglect” width or height of items?
+✨ YES — Flexbox can ignore the width/height you gave to items if needed
+
+Flexbox tries to fit items inside the container at any cost, even if it has to:
+
+Shrink items
+
+Stretch items
+
+Compress items
+
+Ignore their natural width/height
+
+This is exactly why Flexbox is called “flex” — it is flexible by default.
+
+🌟 3. How it behaves in row direction
+⭐ flex-direction: row
+
+Items are placed horizontally.
+
+Flexbox tries to fit all items in one line.
+
+If total width is too big, it will shrink items automatically.
+
+So even if you write:
+
+.item {
+  width: 500px;
+}
+
+
+But the container is only 600px, and you have 3 items (1500px total),
+Flexbox will shrink them to fit in 600px unless you disable shrinking.
+
+This is because of:
+
+flex-shrink: 1 (default)
+
+🌟 4. How it behaves in column direction
+⭐ flex-direction: column
+
+Items are placed vertically.
+
+Flexbox tries to fit all items top to bottom.
+
+If total height is too big, Flexbox ignores your height and shrinks items vertically.
+
+Example:
+You set:
+
+.item {
+  height: 300px;
+}
+
+
+But container height = 500px
+And you have 3 items = 900px total
+
+Flexbox will shrink heights so everything fits.
+
+🌟 5. Important Rule
+
+ROW direction mostly affects WIDTH.
+COLUMN direction mostly affects HEIGHT.
+
+But Flexbox never lets items overflow unless you tell it to.
+
+🔥 6. How to STOP Flexbox from shrinking your items
+
+If you want items to keep their original width/height:
+
+.item {
+  flex-shrink: 0;
+}
+
+
+Now Flexbox will not reduce the size, and the container will overflow or add scroll. */
+
+
+
+
+
+
+ /* 4TH CONCEPT HERE :- What does reverse mean in Flexbox?
+
+When you use -reverse, Flexbox changes the direction in which items appear.
+
+But IMPORTANT:
+➡️ Only the visual order changes
+➡️ The main axis stays the same, just flipped
+➡️ The HTML order does NOT change
+
+⭐ 1. flex-direction: row-reverse
+🔹 Normal row:
+[ Item 1 ][ Item 2 ][ Item 3 ]
+(left → right)
+
+🔹 Row-reverse:
+[ Item 3 ][ Item 2 ][ Item 1 ]
+(right → left)
+
+What’s happening?
+
+Main axis = still horizontal
+
+But Flexbox places items starting from the right side instead of the left
+
+The order is visually reversed
+
+So Item 1 appears last, even though HTML says Item 1 comes first.
+
+⭐ 2. flex-direction: column-reverse
+🔹 Normal column:
+Item 1
+Item 2
+Item 3
+(top → bottom)
+
+🔹 Column-reverse:
+Item 3
+Item 2
+Item 1
+(bottom → top)
+
+What’s happening?
+
+Main axis = still vertical
+
+Items get placed from bottom upward
+
+The vertical order becomes reversed
+
+🌟 Why does reverse work this way?
+
+Because reverse flips only the starting point of the main axis.
+
+For row:
+
+Left starting point changes to right → items fill right → left.
+
+For column:
+
+Top starting point changes to bottom → items fill bottom → top.
+
+💡 Does reverse affect cross axis?
+
+❌ No.
+Reverse only affects the main axis direction, not alignment on the cross axis. */
+
+
+
+
+
+/* 
+     5TH CONCEPT What does justify-content do?
+
+justify-content controls alignment along the MAIN AXIS.
+
+If flex-direction: row → main axis = horizontal
+
+If flex-direction: column → main axis = vertical
+
+And justify-content decides how items are spaced along that axis.
+
+⭐ All 6 Values (Explained Super Simply)
+1️⃣ justify-content: flex-start
+
+Default alignment
+
+Items are packed at the beginning of the main axis.
+
+No extra space on the start side.
+
+Visual (row direction)
+| A  B  C            |
+
+2️⃣ justify-content: flex-end
+
+Items move to the end of the main axis.
+
+Visual (row)
+|            A  B  C |
+
+3️⃣ justify-content: center
+
+Items come to the center of the main axis.
+
+Visual (row)
+|      A  B  C       |
+
+4️⃣ justify-content: space-between
+
+First item goes to start
+
+Last item goes to end
+
+Remaining space is distributed BETWEEN items
+
+NO space on edges
+
+Visual
+| A        B        C |
+
+5️⃣ justify-content: space-around
+
+Equal space around each item
+
+This means outer edges also get half space compared to between items
+
+Visual
+|  A    B    C  |
+   ↑    ↑    ↑
+ equal space around each
+
+6️⃣ justify-content: space-evenly
+
+Equal spacing everywhere
+
+Left edge, between each item, right edge → all equal
+
+Visual
+|   A   B   C   |
+ spacing is same everywhere */
+
+
+
+/* 
+        6TH CONCEPT HERE What is flex-wrap?
+
+By default, Flexbox tries to fit all flex items in one single line — even if they shrink too much.
+
+flex-wrap tells flex items whether to:
+
+Stay in one line
+
+Move to the next line
+
+Or move in reverse direction on the cross axis
+
+⭐ 1️⃣ flex-wrap: nowrap (default)
+Meaning:
+
+➡️ All items stay on one single line
+➡️ Flexbox will shrink items to make them fit
+➡️ No wrapping happens
+
+Visual:
+| A  B  C  D  E (all in one line, shrink if needed) |
+
+
+Good when you want a single row layout.
+
+⭐ 2️⃣ flex-wrap: wrap
+Meaning:
+
+➡️ Items wrap to next line when there is no space
+➡️ New line goes in the direction of the cross axis
+
+Visual (row direction):
+| A  B  C |
+| D  E    |
+
+Visual (column direction):
+A  C  E
+B  D
+(items wrap horizontally)
+
+⭐ 3️⃣ flex-wrap: wrap-reverse (MOST IMPORTANT)
+Meaning:
+
+➡️ Items wrap to new lines but in the reverse direction of the cross axis.
+
+This is the confusing part, so let’s break it down perfectly.
+
+🌟 First understand CROSS AXIS
+
+If flex-direction: row → cross axis = vertical
+
+If flex-direction: column → cross axis = horizontal
+
+wrap-reverse does NOT reverse the main axis.
+It reverses the cross axis direction, so the new line appears on the opposite side.
+
+⭐ Wrap-Reverse in Action
+Case 1: flex-direction: row
+
+Main axis = left ↔ right
+
+Cross axis = top ↔ bottom
+
+Normal wrap:
+
+(top)
+| A B C |
+| D E   |
+(bottom)
+
+
+Wrap-reverse:
+
+(bottom)
+| A B C |
+| D E   |
+(top)
+
+
+The wrapped line moves above instead of below.
+
+⭐ Simple memory:
+
+For row direction: wrap-reverse moves the next line upwards.
+
+Case 2: flex-direction: column
+
+Main axis = top ↔ bottom
+
+Cross axis = left ↔ right
+
+Normal wrap:
+
+(left)
+A C E
+B D
+(right)
+
+
+Wrap-reverse:
+
+(right)
+A C E
+B D
+(left)
+
+
+The wrapped line moves to the left instead of the right.
+
+⭐ Memory:
+
+For column direction: wrap-reverse moves the next line to the opposite horizontal side.
+
+🎯 Super-Easy Visual Summary
+Property	What it does
+nowrap	Stay in one line, shrink items
+wrap	Wrap normally along cross axis
+wrap-reverse	Wrap in the opposite cross-axis direction */
+
+
+
+
+/* 
+
+What does align-items do?
+
+align-items controls alignment along the CROSS AXIS
+(remember: justify-content = main axis, align-items = cross axis)
+
+flex-direction: row → cross axis = vertical
+
+flex-direction: column → cross axis = horizontal
+
+It aligns all flex items at once.
+
+⭐ All Align-Items Values (Easy & Clean Explanation)
+1️⃣ align-items: flex-start
+
+Items align at the start of the cross axis.
+
+If row (cross axis = vertical):
+Top:
+A
+B
+C
+
+If column (cross axis = horizontal):
+Left side
+A  B  C
+
+2️⃣ align-items: flex-end
+
+Items align at the end of the cross axis.
+
+Row:
+Bottom:
+A
+B
+C
+
+Column:
+Right side
+A  B  C
+
+3️⃣ align-items: center
+
+Items stay at the center of the cross axis.
+
+Row:
+   A
+   B
+   C
+
+Column:
+A   B   C
+(center horizontally)
+
+4️⃣ align-items: stretch (DEFAULT)
+
+Items stretch to fill the cross-axis space,
+but only if they do NOT have a fixed height/width.
+
+Row direction (vertical stretch)
+A
+A (stretched)
+A
+
+Column direction (horizontal stretch)
+A ————————
+B ————————
+C ————————
+
+
+If you set height/width in items, stretch won't affect them.
+
+5️⃣ align-items: baseline (MOST IMPORTANT)
+
+Items align according to their text baseline
+(where text sits at the bottom).
+
+Example (row direction):
+   A (big text)
+ B (small text)
+C (medium text)
+
+
+The bottom baseline of the texts aligns perfectly,
+even though elements have different sizes.
+
+When to use?
+
+When items contain text of different sizes
+
+When you want the text lines to start at the same level
+
+
+
+
+
+
+
+What does align-content do?
+
+✔ It aligns multiple rows or multiple columns of flex items
+✔ along the cross axis, just like align-items
+
+BUT…
+
+Important Rule
+
+align-content works ONLY when items wrap into multiple lines.
+
+➡️ So you must have:
+flex-wrap: wrap or wrap-reverse
+
+If all items are in one single line, align-content does nothing.
+
+⭐ Difference (very important)
+Property	Works On	When
+align-items	individual items	always
+align-content	the whole group of lines	only when wrapping
+⭐ All Align-Content Values (Explained Simply)
+
+Assume:
+flex-direction: row → rows wrap vertically → cross-axis = vertical
+
+1️⃣ align-content: flex-start
+
+All wrapped rows move to top (start of cross axis).
+
+[Row 1]
+[Row 2]
+
+
+(empty space below)
+
+2️⃣ align-content: flex-end
+
+Rows move to the bottom.
+
+
+(empty space above)
+[Row 1]
+[Row 2]
+
+3️⃣ align-content: center
+
+Rows move to the vertical center.
+
+   [Row 1]
+   [Row 2]
+
+4️⃣ align-content: space-between
+
+First row goes to top
+
+Last row goes to bottom
+
+Equal space between rows
+
+[Row 1]
+
+[Row 2]
+
+
+(No space above or below the outer rows)
+
+5️⃣ align-content: space-around
+
+Equal space around each row.
+
+Means:
+
+Top and bottom edges get half the space between rows
+
+  [Row 1]
+
+  [Row 2]
+
+
+6️⃣ align-content: space-evenly
+
+Perfectly equal spacing everywhere:
+
+equal space at top
+
+equal space between rows
+
+equal space at bottom
+
+ [Row 1]
+
+ [Row 2]
+
+ [Row 3]
+
+
+This is like space-evenly in justify-content.
+
+7️⃣ align-content: stretch (DEFAULT)
+
+Rows stretch to fill full height of container.
+
+[Row 1 stretched]
+[Row 2 stretched]
+[Row 3 stretched]
+
+
+Only works if rows have flexible height.
+
+
+
+⭐ Key Understanding
+
+justify-content → spacing on main axis for items
+align-content → spacing on cross axis for WRAPPED lines
+align-items → alignment of individual items on cross axis
+
+
+
+
+
+
+
+What is align-self?
+
+align-self allows one specific flex item to override
+the container’s align-items setting.
+
+In simple words:
+
+align-items = applies to ALL items
+align-self = applies ONLY to ONE item
+
+It works along the cross axis (same as align-items).
+
+⭐ All Align-Self Values Explained
+Values are the same as align-items:
+
+auto
+
+flex-start
+
+flex-end
+
+center
+
+baseline
+
+stretch
+
+Let’s break them down.
+
+1️⃣ align-self: auto (default)
+
+Means: "Follow whatever the parent has in align-items."
+
+Does nothing unless you change it.
+
+Example:
+
+.parent { align-items: center; }
+.child { align-self: auto; }  /* follows center */
+/* 
+2️⃣ align-self: flex-start
+
+Moves that one item to the start of the cross axis.
+
+If row (cross axis = vertical):
+A
+      B (others in center)
+      C
+
+
+The selected item goes to TOP.
+
+3️⃣ align-self: flex-end
+
+Moves only that item to the end of the cross axis.
+
+Row:
+      A
+      B
+C
+
+
+Selected item goes BOTTOM.
+
+4️⃣ align-self: center
+
+Centers only that one item along the cross axis.
+
+Row:
+      (center)
+A
+      B
+      C
+
+5️⃣ align-self: baseline
+
+Aligns that item's text baseline with baselines of other items.
+
+Useful when one item has larger text size.
+
+A_bigText
+B_small
+C_medium
+
+
+Baseline of text aligns properly.
+
+6️⃣ align-self: stretch
+
+Stretches only that item to fill the cross axis
+(as long as it has no fixed height/width).
+
+Row direction (vertical stretch):
+ A (stretched height)
+ B (normal)
+ C (normal)
+
+⭐ Visual Summary for Row Direction (cross axis = vertical)
+flex-start:
+A
+   B
+   C
+
+flex-end:
+   A
+   B
+C
+
+center:
+   A
+B
+   C
+
+baseline:
+Text bottom aligns
+
+stretch:
+A (fills height)
+B
+C
+
+🌟 When to use align-self?
+
+✔ To move just ONE item differently
+✔ To override parent’s align-items
+✔ To create special layouts (e.g., one item sticking to bottom)
+
+Example:
+
+.container {
+  display: flex;
+  align-items: center;
+}
+
+.item.special {
+  align-self: flex-end; /* only one item moves */
+/* }
+
+⭐ Final One-Line Summary
+
+align-items = align all items on cross axis.
+align-self = align one specific item on the cross axis.
+
+
+
+
+
+
+
+
+
+
+
+
+Flex sizing mainly deals with how flex items grow, shrink, and take space inside a flex container.
+
+There are 3 core Flex Sizing properties:
+
+flex-grow
+
+flex-shrink
+
+flex-basis
+
+And one shorthand:
+
+flex: grow shrink basis
+
+Let’s understand each without confusion.
+
+🌟 1️⃣ flex-grow
+
+Controls: How much space an item will take when there is EXTRA space.
+
+Default: flex-grow: 0
+
+Meaning: Don’t grow even if there’s space.
+
+If you set: flex-grow: 1
+
+Item will grow and take available space.
+
+If multiple items have grow:
+Item A: flex-grow = 1
+Item B: flex-grow = 2
+
+
+Total grow = 3
+Space distribution:
+
+A gets 1/3
+
+B gets 2/3
+
+When does grow work?
+
+✔ Only when container has extra free space.
+
+🌟 2️⃣ flex-shrink
+
+Controls: How much the item should shrink when space is LESS.
+
+Default: flex-shrink: 1
+
+Meaning: Shrink if needed.
+
+If you set: flex-shrink: 0
+
+Item will NOT shrink, even if it overflows container.
+
+Example:
+Item A: flex-shrink: 0 (stay same)
+Item B: flex-shrink: 1 (shrink if needed)
+
+
+Used when you want one item to never compress.
+
+🌟 3️⃣ flex-basis
+
+Controls: the initial size of the item before grow or shrink happens.
+
+Default: flex-basis: auto;
+
+Which means:
+
+Use width/height if provided
+
+Otherwise size based on content
+
+If you set:
+flex-basis: 100px;
+
+
+The item starts at 100px, then:
+
+flex-grow expands it
+
+flex-shrink compresses it
+(depending on available space)
+
+Important:
+
+For row direction, basis applies to width
+For column direction, basis applies to height
+
+🌟 Putting Them Together
+Shorthand: flex: grow shrink basis
+
+Example:
+
+flex: 1 1 200px;
+
+
+Meaning:
+
+flex-grow = 1 → grow if space is free
+
+flex-shrink = 1 → shrink if needed
+
+flex-basis = 200px → start width/height at 200px
+
+⭐ Common Patterns You Will See
+✔ 1. flex: 1
+
+Equivalent to:
+
+flex: 1 1 0;
+
+
+Meaning:
+
+grow = 1
+
+shrink = 1
+
+basis = 0
+→ Items grow equally and fill entire space.
+
+Used in layouts like:
+
+3-column equal layout
+
+Navigation items equally stretched
+
+✔ 2. flex: none
+
+Equivalent to:
+
+flex: 0 0 auto;
+
+
+Meaning:
+
+No grow
+
+No shrink
+
+Size depends on content
+Item becomes completely fixed size.
+
+✔ 3. flex: 0 1 auto (default)
+
+Equivalent to:
+
+No grow
+
+Can shrink
+
+Natural size based on content
+
+✔ 4. flex: auto
+
+Equivalent to:
+
+flex: 1 1 auto;
+
+
+Meaning:
+
+grow = 1
+
+shrink = 1
+
+basis = content size
+→ Item takes content size but can grow/shrink as needed. */ 
